@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uma oportunidade só para quem comprou a loja</title><meta name="robots" content="noindex"><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="wrap"><div class="eyebrow">Só nesta página</div><h1>Sua loja vai ficar pronta. Agora vem a parte que faz ela vender.</h1></div></header>
+<main class="wrap"><div class="card">
+<p>Você ganhou acesso a uma oportunidade que só aparece nesta página: a mentoria 100% gravada (como tirar sua loja do zero e fazer ela faturar), os Hot Seats e a comunidade com os mentorados que já faturam no e-commerce.</p>
+<p><strong>Fora daqui, esse acesso só existe dentro da Master Ecommerce Global, de AUD 10.500.</strong></p></div>
+<div id="ativa" class="card preco"><p>Esta oferta fecha em</p><div class="timer" id="t">05:00</div>
+<div class="por">AUD 1.497</div><p>ou 3x AUD 549</p>
+<a class="btn" id="sim" href="#">Quero a mentoria gravada</a>
+<a class="btn sec" id="parc" href="#">Quero em 3x de AUD 549</a>
+<a class="btn sec" href="obrigado.html">Não, quero só a minha loja</a></div>
+<div id="fim" class="card oculto"><h2>Esta oferta encerrou</h2><p>O acesso à mentoria gravada por AUD 1.497 valia só por 5 minutos nesta página. Sua loja segue normalmente: a equipe vai falar com você pelo WhatsApp.</p></div>
+</main>
+<script>
+const K="lp_upsell_inicio";let ini=+localStorage.getItem(K);if(!ini){ini=Date.now();localStorage.setItem(K,ini)}
+const wa=t=>"https://wa.me/551151985674?text="+encodeURIComponent(t);
+document.getElementById("sim").href=wa("Quero a mentoria gravada por AUD 1.497 (oferta da página da Loja Pronta).");
+document.getElementById("parc").href=wa("Quero a mentoria gravada em 3x de AUD 549 (oferta da página da Loja Pronta).");
+function tick(){const r=Math.max(0,300000-(Date.now()-ini)),m=Math.floor(r/60000),s=Math.floor(r%60000/1000);
+document.getElementById("t").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(r<=0){document.getElementById("ativa").classList.add("oculto");document.getElementById("fim").classList.remove("oculto");return}setTimeout(tick,500)}tick();
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnóstico da sua loja</title><meta name="robots" content="noindex"><link rel="stylesheet" href="estilo.css"></head><body>
+<header><div class="wrap"><div class="eyebrow">Loja Pronta · Passo 2</div><h1>Diagnóstico da sua loja</h1><p class="sub">Com essas respostas a equipe começa a montar a sua loja.</p></div></header>
+<main class="wrap"><form id="f" class="card">
+<label>Seu nome</label><input name="Nome" required>
+<label>E-mail da sua conta Shopify (ou o que vai usar para criar)</label><input name="E-mail Shopify" type="email" required>
+<label>Nicho que te interessa</label><input name="Nicho" placeholder="ex.: casa, pets, bem-estar" required>
+<label>Tem algum produto em mente?</label><input name="Produto">
+<label>Nome que gostaria para a loja</label><input name="Nome da loja">
+<label>Cores ou estilo que combinam com você</label><input name="Cores e estilo">
+<label>País onde vai vender</label><select name="País"><option>Austrália</option><option>Brasil</option><option>Estados Unidos</option><option>Outro</option></select>
+<button class="btn" type="submit">Enviar diagnóstico</button></form></main>
+<script>
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();let t="Diagnóstico da Loja Pronta:";for(const [k,v] of new FormData(e.target))t+="\n"+k+": "+v;
+window.open("https://wa.me/551151985674?text="+encodeURIComponent(t),"_blank");location.href="upsell.html"});
+</script></body></html>
