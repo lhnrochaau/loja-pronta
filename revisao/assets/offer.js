@@ -7,7 +7,7 @@ if (checkoutLink && paymentUrl.startsWith('https://')) {
   document.querySelector('#checkout-status').hidden = true;
 }
 
-const shopifyAffiliateUrl = '';
+const shopifyAffiliateUrl = 'https://shopify.pxf.io/6kjOAK';
 const affiliateLink = document.querySelector('#shopify-affiliate-link');
 if (affiliateLink && shopifyAffiliateUrl.startsWith('https://')) {
   affiliateLink.href = shopifyAffiliateUrl;
