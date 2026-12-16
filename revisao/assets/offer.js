@@ -1,4 +1,4 @@
-const paymentUrl = '';
+const paymentUrl = 'https://buy.stripe.com/7sYeVc3Oif4mgGc27K6Zy0C';
 const checkoutLink = document.querySelector('#checkout-link');
 
 if (checkoutLink && paymentUrl.startsWith('https://')) {
@@ -15,22 +15,6 @@ if (affiliateLink && shopifyAffiliateUrl.startsWith('https://')) {
   document.querySelector('#affiliate-disclosure').hidden = false;
 }
 
-const couponButton = document.querySelector('#copy-coupon');
-if (couponButton) couponButton.addEventListener('click', async () => {
-  const code = document.querySelector('#coupon-code');
-  try {
-    await navigator.clipboard.writeText(code.textContent);
-    couponButton.textContent = 'Copiado';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(code);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    couponButton.textContent = 'Código selecionado';
-  }
-});
-
 const briefing = document.querySelector('#briefing');
 if (briefing) briefing.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -42,5 +26,5 @@ if (briefing) briefing.addEventListener('submit', (event) => {
   link.download = 'formulario-loja-pronta.txt';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.querySelector('#briefing-status').textContent = 'Recebemos suas respostas. Uma cópia foi baixada para você.';
+  document.querySelector('#briefing-status').textContent = 'Suas respostas foram baixadas neste aparelho. Elas ainda não são enviadas automaticamente: mande o arquivo para a equipe.';
 });
