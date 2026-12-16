@@ -426,6 +426,12 @@ html:has(.meg-video-dialog[open]){overflow:hidden}
 </style>
 </head>
 <body>
+<style>#meg-pixel-choice:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .75rem;padding:.5rem .75rem;background:#fff;color:#18251d;font:13px/1.35 system-ui,sans-serif;text-align:center}#meg-pixel-choice p{margin:0;color:#18251d;font-size:13px}#meg-pixel-choice a{color:#006b4f;text-decoration:underline}#meg-pixel-choice button{font:600 13px system-ui,sans-serif;padding:.35rem .9rem;border:1px solid #18251d;border-radius:99px;background:#fff;color:#18251d;cursor:pointer}</style>
+<aside id="meg-pixel-choice" aria-label="Cookies de publicidade" hidden>
+  <p>Podemos usar o pixel da Meta para medir os anúncios? <a href="https://masterecommerceglobal.com/politicas/cookies/">Cookies</a></p>
+  <button type="button" data-pixel-choice="accepted">Permitir</button>
+  <button type="button" data-pixel-choice="declined">Recusar</button>
+</aside>
 
 <main>
 <section class="hero" aria-labelledby="titulo">
@@ -634,5 +640,6 @@ els.forEach(el=>io.observe(el))})();
 <script src="assets/carousel-meg.js" defer></script>
 
 
+<script src="assets/pixel.js" data-view="Loja Pronta"></script>
 </body>
 </html>
