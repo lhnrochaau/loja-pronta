@@ -127,7 +127,7 @@ p{text-wrap:pretty}
 .ticket-price{margin:0;font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.05em}
 .ticket-price del{color:#bdbdbd;font-size:15px;font-weight:500;letter-spacing:0;display:block}
 .ticket-benefits{flex:1;margin:16px 0 24px;padding-left:18px;color:var(--ink-2);font-size:14px;line-height:1.6}
-.ticket .flow-button{align-self:stretch;justify-content:center}
+.ticket .flow-button{align-self:stretch;justify-content:center;background:var(--accent);color:#072019;text-align:center;padding-inline:18px}
 @media(max-width:700px){.tickets{display:flex;gap:12px;margin-inline:-24px;padding-inline:36px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:36px;scrollbar-width:none}.ticket{flex:0 0 100%;scroll-snap-align:center}}
 
 /* Local + FAQ em duas colunas, FAQ com <details> nativo */
@@ -580,8 +580,8 @@ html:has(.meg-video-dialog[open]){overflow:hidden}
         </div>
         <p>Confira se o total é AUD 97 antes de pagar.</p>
         <p class="not-included">Não inclui plano Shopify, domínio, anúncios e apps pagos.</p>
-        <a class="flow-button" id="checkout-link" hidden>Ir para pagamento</a>
-        <p id="checkout-status">Pagamento em breve.</p>
+        <a class="flow-button" id="checkout-link" href="https://buy.stripe.com/7sYeVc3Oif4mgGc27K6Zy0C">Pagar AUD 97 no Stripe</a>
+        
       </div>
     </article>
   </div>
@@ -632,7 +632,7 @@ const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=p+Math.roun
 els.forEach(el=>io.observe(el))})();
 </script>
 <script src="assets/carousel-meg.js" defer></script>
-<script src="assets/offer.js" defer></script>
+
 
 </body>
 </html>
