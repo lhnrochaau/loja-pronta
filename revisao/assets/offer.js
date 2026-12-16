@@ -28,6 +28,9 @@ const formEntries = {
   'Preferências': 'entry.732283164',
   'Observações': 'entry.140186496',
 };
+// Um formulário só para todas as páginas: ?p=nome-da-pagina diz de onde veio o pedido.
+const originEntry = 'entry.1848600208';
+const origin = new URLSearchParams(window.location.search).get('p') || 'loja-pronta';
 
 const briefing = document.querySelector('#briefing');
 if (briefing) briefing.addEventListener('submit', async (event) => {
@@ -37,6 +40,7 @@ if (briefing) briefing.addEventListener('submit', async (event) => {
   const status = document.querySelector('#briefing-status');
   const data = new URLSearchParams();
   new FormData(form).forEach((value, label) => data.append(formEntries[label], value));
+  data.append(originEntry, origin.slice(0, 60));
   button.disabled = true;
   status.textContent = 'Enviando...';
   try {
