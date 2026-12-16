@@ -15,16 +15,37 @@ if (affiliateLink && shopifyAffiliateUrl.startsWith('https://')) {
   document.querySelector('#affiliate-disclosure').hidden = false;
 }
 
+const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSe3CjYiw9ACuq92XniD3iI4EFOnEWSSVi0ZxDFifO2QvC9yQQ/formResponse';
+const formEntries = {
+  'Nome': 'entry.22443056',
+  'E-mail usado na Shopify': 'entry.37639825',
+  'WhatsApp': 'entry.1435093378',
+  'Endereço da loja Shopify': 'entry.1740289734',
+  'País': 'entry.1560966861',
+  'Nicho': 'entry.309577351',
+  'Produto': 'entry.1659526795',
+  'Nome da loja': 'entry.1035438882',
+  'Preferências': 'entry.732283164',
+  'Observações': 'entry.140186496',
+};
+
 const briefing = document.querySelector('#briefing');
-if (briefing) briefing.addEventListener('submit', (event) => {
+if (briefing) briefing.addEventListener('submit', async (event) => {
   event.preventDefault();
-  const answers = Array.from(new FormData(event.currentTarget), ([label, value]) => `${label}: ${value || 'Em aberto'}`);
-  const url = 'https://wa.me/551151985674?text=' + encodeURIComponent(['Formulário de montagem da Loja Pronta', '', ...answers].join('\n'));
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
   const status = document.querySelector('#briefing-status');
-  status.textContent = 'O WhatsApp vai abrir com as suas respostas. Toque em enviar lá para a equipe receber. ';
-  const link = document.createElement('a');
-  link.href = url;
-  link.textContent = 'Abrir o WhatsApp';
-  status.appendChild(link);
-  window.location.href = url;
+  const data = new URLSearchParams();
+  new FormData(form).forEach((value, label) => data.append(formEntries[label], value));
+  button.disabled = true;
+  status.textContent = 'Enviando...';
+  try {
+    // O Google Forms não libera a leitura da resposta: só falha de rede cai no catch.
+    await fetch(formUrl, { method: 'POST', mode: 'no-cors', body: data });
+    status.textContent = 'Respostas enviadas. A equipe vai falar com você pelo WhatsApp.';
+    button.textContent = 'Enviado';
+  } catch (error) {
+    button.disabled = false;
+    status.textContent = 'Não foi possível enviar. Confira a internet e tente de novo.';
+  }
 });
