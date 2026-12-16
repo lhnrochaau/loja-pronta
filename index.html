@@ -15,14 +15,12 @@
 <div class="card"><h2>Quem está por trás</h2><p>Mais de 3 milhões de dólares faturados em e-commerce desde 2023, com lojas próprias e mentorados. Não prometemos vendas nem renda: entregamos a loja pronta e o caminho.</p></div>
 <div class="card preco"><div class="eyebrow">Investimento</div>
 <p>Valor: <span class="de">AUD 997</span></p>
-<p>Para os 10 primeiros, com o cupom <span class="cupom">DEZPRIMEIROS</span>:</p>
-<div class="por">AUD 97</div><span class="vagas">Restam apenas 10 vagas</span>
-<a id="comprar" class="btn" href="#">Quero a minha loja por AUD 97</a>
-<p class="mini">Ao clicar, você fala direto com a nossa equipe no WhatsApp para confirmar a vaga e receber o link de pagamento.</p></div>
+<p>Sua loja montada pela equipe, em pagamento único:</p>
+<div class="por">AUD 97</div>
+<a id="comprar" class="btn" href="https://buy.stripe.com/7sYeVc3Oif4mgGc27K6Zy0C">Quero minha loja personalizada agora</a>
+<p class="mini">Pagamento seguro pelo Stripe. Depois da compra, você preenche o formulário de montagem.</p></div>
 </main><footer>Henrique Rocha · Master Ecommerce Global</footer>
 <script>
-const q=new URLSearchParams(location.search),nome=q.get("nome")||"",email=q.get("email")||"";
-if(nome){const o=document.getElementById("ola");o.textContent=nome.split(" ")[0]+", esta é a sua vaga.";o.className="";o.style.fontWeight="700";o.style.fontSize="18px"}
-const msg="Oi! Quero a minha Loja Pronta por AUD 97 com o cupom DEZPRIMEIROS."+(nome?"\nNome: "+nome:"")+(email?"\nE-mail: "+email:"")+"\nOrigem: "+(q.get("utm_source")||"site");
-document.getElementById("comprar").href="https://wa.me/551151985674?text="+encodeURIComponent(msg);
+const q=new URLSearchParams(location.search),nome=q.get("nome")||"";
+if(nome){const o=document.getElementById("ola");o.textContent=nome.split(" ")[0]+", esta é a sua loja.";o.className="";o.style.fontWeight="700";o.style.fontSize="18px"}
 </script></body></html>
